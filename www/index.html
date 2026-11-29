@@ -104,7 +104,42 @@ ul.tips li{margin:3px 0}
 img.pimg{width:100%;max-height:340px;object-fit:cover;border-radius:10px;margin-bottom:10px;display:block}
 details.card summary{cursor:pointer}
 .guide2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-</style></head><body><div id="app"></div><input type="file" accept=".json,application/json,text/plain" id="jsonpick" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true"><input type="file" accept="image/*" id="imgpick" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true"><input type="file" accept="application/pdf,.pdf" id="qpdf" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true"><script src="guide-data.js"></script><script>
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
+.bnav button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#A39C92;min-height:52px;padding:4px 2px;border-radius:10px}
+.bnav button.on{color:var(--gold)}
+.bnav button.on svg{stroke-width:2}
+#app{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+.shead{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;margin:0 -14px 4px;padding:4px 6px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.shead .st{text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:21px;letter-spacing:.08em;text-transform:uppercase;color:#9A6A4B;line-height:1.1}
+.shead .sb{font-size:30px;line-height:1;min-height:44px;padding:0;color:var(--ink);font-weight:300;width:52px}
+.shead .save{font-size:16px;font-weight:500}
+.utabs{display:flex;gap:4px;overflow-x:auto;margin:0 -14px 14px;padding:0 10px;border-bottom:1px solid var(--line);scrollbar-width:none;scroll-behavior:smooth;position:sticky;top:0;background:var(--cream);z-index:6}
+.utabs::-webkit-scrollbar{display:none}
+.utab{flex:none;border:0;background:transparent;border-radius:0;padding:12px 12px 10px;min-height:46px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#6E6A64;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.utab.on{color:#9A6A4B;border-bottom-color:#C9957A}
+.utab .n{font-size:11px;opacity:.7}
+.tabs+.utabs{position:static}
+.swipe{min-height:50vh}
+.swipe.in-l{animation:inl .22s ease-out}.swipe.in-r{animation:inr .22s ease-out}
+@keyframes inl{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes inr{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
+.cat{height:150px;border-radius:14px;margin:0 0 10px;background-size:cover;background-position:center;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;cursor:pointer;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cat span{font-size:21px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.cat small{opacity:.85;margin-top:4px;font-size:13px}
+.ugrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:#E9E1D4;cursor:pointer}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .noimg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9A8F80;font-size:12px;text-transform:uppercase;letter-spacing:.08em;padding:10px;text-align:center}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:24px 8px 10px;color:#fff;text-align:center;font-weight:600;font-size:14px;letter-spacing:.05em;text-transform:uppercase;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.tile .noimg+span{color:var(--ink);background:none}
+.dl label.f span{text-transform:none}
+.rows{padding:0 14px}
+.drow{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:14px 0;min-height:52px;font-weight:500;color:var(--ink);text-decoration:none;text-align:left}
+.drow:last-child{border-bottom:0}
+.drow span{color:var(--muted);font-weight:400}
+.qpages canvas,.qpages img{width:100%;display:block;background:#fff;border:1px solid var(--line);border-radius:6px;margin:0 0 10px}
+.card.pr{padding:12px}
+</style></head><body><div id="app"></div><input type="file" accept=".json,application/json,text/plain" id="jsonpick" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true"><input type="file" accept="image/*" id="imgpick" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true"><input type="file" accept="application/pdf,.pdf" id="qpdf" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true"><input type="file" accept="application/pdf,.pdf,image/*" id="qfile" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true"><script src="guide-data.js"></script><script>
 (function(){
 'use strict';
 var LS='obwd-v1';
@@ -325,13 +360,14 @@ function makeWedding(f){
   var ty=TYPES[f.type]?f.type:'wedding',T=TPLS[ty],sv=f.saved?V(f.saved):null,v=VENUES[+f.venue]||null,ab=names(f.couple),c=toMin(f.ceremony)||toMin(TYPES[ty].startDef),pk=T[f.pkg]?f.pkg:TYPES[ty].pkgDef,t=T[pk];
   var w={id:uid(),type:ty,couple:f.couple||'New booking',date:f.date||'',venueId:sv?sv.id:null,
     venue:sv?sv.name:(f.venueName||(v?v[0]:'')),lat:sv?sv.lat:(v?v[1]:null),lon:sv?sv.lon:(v?v[2]:null),
-    pkg:f.pkg,notes:'',wet:'',created:Date.now(),alerts:{on:false,mins:10,golden:true},
+    pkg:f.pkg,notes:f.notes||'',goal:f.goal||'',clientEmail:f.email||'',start:fromMin(c),wet:'',created:Date.now(),alerts:{on:false,mins:10,golden:true},
     timeline:t.items.map(function(x){return {id:uid(),time:fromMin(c+x[0]),title:x[1],note:x[2],done:false}}),
     groups:groupsFor(ty,ab[0],ab[1],pk).map(function(x){return {id:uid(),title:x[0],people:x[1],done:false}}),
     shots:(SHOTS_T[ty]||SHOTS).map(function(x){return {id:uid(),text:x,done:false}}),
     kit:(KIT_T[ty]||KIT).map(function(x){return {id:uid(),text:x,done:false}}),
     after:afterTpl(ty,pk),toAsk:[],
-    contacts:contactsFor(ty,f.couple)};
+    contacts:contactsFor(ty,f.client||f.couple)};
+  if(f.phone&&w.contacts[0])w.contacts[0].phone=f.phone;
   S.weddings.push(w);touch();return w;
 }
 
@@ -619,7 +655,7 @@ function pKey(type,name){return type+':'+name}
 function gPoses(type){
   var T=G.types[type];if(!T)return [];
   var cats=T.poses.map(function(c){return {name:c[0],items:c[1].map(function(p){return {key:pKey(type,p[0]),name:p[0],how:p[1],say:p[2],lens:p[3]}})}});
-  var mine=S.myPoses.filter(function(p){return p.type===type}).map(function(p){return {key:'my:'+p.id,id:p.id,name:p.name||'Untitled pose',how:p.how,say:p.say,lens:p.lens,mine:true}});
+  var mine=[];S.myPoses.filter(function(p){return p.type===type}).forEach(function(p){var o={key:'my:'+p.id,id:p.id,name:p.name||'Untitled pose',how:p.how,say:p.say,lens:p.lens,mine:true},hit=null;cats.forEach(function(c){if(p.cat&&c.name===p.cat)hit=c});if(hit)hit.items.push(o);else mine.push(o)});
   cats.push({name:'Yours',items:mine,mine:true});
   return cats;
 }
@@ -649,7 +685,8 @@ function gPose(p,type,w){
   var fav=!!S.favPoses[p.key],ph=S.posePhotos[p.key],txt='Pose: '+p.name,added=w&&w.shots.some(function(s){return s.text===txt});
   if(p.mine&&ui.gEdit===p.id){
     var mp=S.myPoses.filter(function(x){return x.id===p.id})[0]||{};
-    return '<div class="card"><label class="f"><span>Pose name</span><input data-gp="name" data-id="'+p.id+'" value="'+esc(mp.name||'')+'" placeholder="e.g. Sea wall lean"></label>'+
+    var secs=(G.types[mp.type]||{poses:[]}).poses.map(function(c){return c[0]});
+    return '<div class="card"><label class="f"><span>Shoot type</span><select data-gp="type" data-id="'+p.id+'">'+G.order.map(function(t){return '<option value="'+t+'"'+(t===mp.type?' selected':'')+'>'+esc(G.types[t].label)+'</option>'}).join('')+'</select></label><label class="f"><span>Section</span><select data-gp="cat" data-id="'+p.id+'"><option value="">Yours</option>'+secs.map(function(c){return '<option'+(c===mp.cat?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select></label><label class="f"><span>Pose name</span><input data-gp="name" data-id="'+p.id+'" value="'+esc(mp.name||'')+'" placeholder="e.g. Sea wall lean"></label>'+
     '<label class="f"><span>How to set it up</span><textarea data-gp="how" data-id="'+p.id+'" placeholder="Where they stand, hands, angle">'+esc(mp.how||'')+'</textarea></label>'+
     '<label class="f"><span>What to say (prompt)</span><input data-gp="say" data-id="'+p.id+'" value="'+esc(mp.say||'')+'"></label>'+
     '<label class="f"><span>Lens</span><input data-gp="lens" data-id="'+p.id+'" value="'+esc(mp.lens||'')+'" placeholder="e.g. 85mm"></label>'+
@@ -670,7 +707,8 @@ function guideBody(w){
   var ty=ui.gType,T=G.types[ty];if(!T)return '<div class="card empty">Guide content is missing.</div>';
   var sec=ui.gSec||'settings',h='';
   if(types.length>1)h+='<div class="tabs" style="position:static;margin-bottom:6px">'+types.map(function(k){return gChip('gtype',k,k===ty,esc(G.types[k].label))}).join('')+'</div>';
-  h+='<div class="seg">'+[['settings','Settings'],['poses','Poses'],['prompts','Prompts'],['places','Places']].map(function(s){return '<button class="'+(sec===s[0]?'on':'')+'" data-act="gsec" data-g="'+s[0]+'">'+s[1]+'</button>'}).join('')+'</div>';
+  if(sec!=='places')sec='settings';
+  h+='<div class="seg">'+[['settings','Settings'],['places','Places']].map(function(s){return '<button class="'+(sec===s[0]?'on':'')+'" data-act="gsec" data-g="'+s[0]+'">'+s[1]+'</button>'}).join('')+'</div>';
   if(sec==='settings'){
     var g=gLight(w);
     if(g)h+='<div class="card light small"><div class="row between"><b>'+esc(g.when)+(g.where?' · '+esc(g.where):'')+'</b></div><div class="grid3"><div><b>'+g.l.golden+'</b><span>Golden hour</span></div><div><b>'+g.l.sunset+'</b><span>Sunset</span></div><div><b>'+g.l.blue+'</b><span>Blue hour ends</span></div></div></div>';
@@ -696,7 +734,146 @@ function guideBody(w){
   }
   return h;
 }
-function rGuide(){return msg()+'<div class="row between" style="margin:4px 0 6px">'+back()+'</div><h1 style="margin-bottom:12px">Shoot guide</h1>'+guideBody(null)}
+function rGuide(){var fw=null;S.weddings.forEach(function(x){if(x.id===ui.gFrom)fw=x});return msg()+shead(fw?fw.couple:'Camera settings',fw?'gback':'home')+guideBody(fw)}
+/* ---------- poses, prompts, uploads, bottom bar ---------- */
+var TCOL={wedding:['#3B3128','#A88241'],couples:['#4A2E2A','#C27C5E'],family:['#2F3B33','#7E9A6E'],pet:['#3A3328','#B58B4C'],event:['#262B36','#6F7FA0']};
+function catStyle(type){
+  var src='';gPoses(type).forEach(function(c){c.items.forEach(function(p){if(!src&&S.posePhotos[p.key])src=photoSrc(S.posePhotos[p.key])})});
+  var c=TCOL[type]||['#333','#777'];
+  return src?'background-image:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.5)),url(&quot;'+esc(src)+'&quot;)':'background-image:linear-gradient(135deg,'+c[0]+','+c[1]+')';
+}
+function shead(title,backAct,plusAct){return '<div class="shead"><button class="ghost sb" data-act="'+backAct+'" aria-label="Back">‹</button><div class="st">'+esc(title)+'</div>'+(plusAct?'<button class="ghost sb" data-act="'+plusAct+'" aria-label="Add">+</button>':'<span class="sb"></span>')+'</div>'}
+function utabs(list,cur,act){return '<div class="utabs">'+list.map(function(x){return '<button class="utab'+(String(x[0])===String(cur)?' on':'')+'" data-act="'+act+'" data-g="'+esc(x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'}
+function swipeOpen(){var c=ui.slide?' in-'+ui.slide:'';ui.slide=null;return '<div class="swipe'+c+'">'}
+function poseList(t,w,cur,act){
+  var cats=gPoses(t),favs=[];cats.forEach(function(c){c.items.forEach(function(p){if(S.favPoses[p.key])favs.push(p)})});
+  if(cur!=='fav'&&!(cur>=0&&cur<cats.length))cur=0;
+  var tabs=cats.map(function(c,i){return [i,esc(c.name)+(c.mine&&c.items.length?' <span class="n">'+c.items.length+'</span>':'')]}).concat([['fav','♥ Favourites'+(favs.length?' <span class="n">'+favs.length+'</span>':'')]]);
+  var items=cur==='fav'?favs:cats[cur].items,h='';
+  if(cur==='fav'&&!items.length)h+='<div class="card empty">Tap ♡ on a pose to keep it here.</div>';
+  if(cur!=='fav'&&cats[cur].mine&&!items.length)h+='<div class="card empty">Your own poses go here. Add one with a reference photo from your camera roll or a Pinterest screenshot.</div>';
+  h+=items.map(function(p){return gPose(p,t,w)}).join('');
+  if(cur!=='fav')h+='<button class="gold full" data-act="gnew" data-g="'+(cats[cur].mine?'':esc(cats[cur].name))+'">+ Add your own pose'+(cats[cur].mine?'':' to '+esc(cats[cur].name))+'</button>';
+  return utabs(tabs,cur,act)+swipeOpen()+h+'</div>';
+}
+function promptGroups(t){
+  var T=G.types[t],gs=T.prompts.slice(),fp=[];
+  gPoses(t).forEach(function(c){c.items.forEach(function(p){if(p.say)fp.push(p.say+'||'+p.name)})});
+  if(fp.length)gs.push(['From the poses',fp]);
+  return gs;
+}
+function promptList(t,cur,act){
+  var gs=promptGroups(t);cur=+cur||0;if(cur>=gs.length)cur=0;
+  var h=gs[cur][1].map(function(x){var p=String(x).split('||');return '<div class="card pr"><div class="say" style="margin:0">“'+esc(p[0])+'”</div>'+(p[1]?'<div class="small muted" style="margin-top:6px">'+esc(p[1])+'</div>':'')+'</div>'}).join('');
+  return utabs(gs.map(function(g,i){return [i,esc(g[0])]}),cur,act)+swipeOpen()+h+'</div>';
+}
+function catList(kind){
+  return G.order.map(function(t){
+    var n=kind==='poses'?gPoses(t).reduce(function(a,c){return a+c.items.length},0)+' poses':promptGroups(t).reduce(function(a,g){return a+g[1].length},0)+' prompts';
+    return '<div class="cat" data-act="'+(kind==='poses'?'ptype':'prtype')+'" data-g="'+t+'" style="'+catStyle(t)+'"><span>'+esc(G.types[t].label)+'</span><small>'+n+'</small></div>';
+  }).join('');
+}
+function rPosesView(){
+  if(!ui.pType||!G.types[ui.pType])return shead('Choose a category','home')+catList('poses');
+  return shead(G.types[ui.pType].label,'pback','gnew')+poseList(ui.pType,null,ui.pCat==null?0:ui.pCat,'pcat');
+}
+function rPromptsView(){
+  if(!ui.prType||!G.types[ui.prType])return shead('Choose a category','home')+catList('prompts');
+  return shead(G.types[ui.prType].label,'prback')+promptList(ui.prType,ui.prCat,'prcat');
+}
+function allUploads(){
+  var out=[];G.order.forEach(function(t){gPoses(t).forEach(function(c){c.items.forEach(function(p){if(p.mine||S.posePhotos[p.key])out.push({p:p,t:t})})})});
+  return out;
+}
+function rUploads(){
+  var cur=ui.uType||'all',all=allUploads(),list=all.filter(function(x){return cur==='all'||x.t===cur});
+  var tabs=[['all','All'+(all.length?' <span class="n">'+all.length+'</span>':'')]].concat(G.order.map(function(t){return [t,esc(G.types[t].label)]}));
+  var h=shead('My uploads','home','gnew')+utabs(tabs,cur,'utype')+swipeOpen();
+  if(!list.length)h+='<div class="card empty"><h3>Nothing here yet</h3><p>Add your own poses, or tap <b>+ Photo</b> on any pose to give it a reference picture. They’ll all collect here.</p><button class="gold" data-act="gnew">+ Add a pose</button></div>';
+  else h+='<div class="ugrid">'+list.map(function(x){var ph=S.posePhotos[x.p.key];return '<div class="tile" data-act="openpose" data-g="'+esc(x.p.key)+'">'+(ph?'<img src="'+esc(photoSrc(ph))+'" alt="">':'<div class="noimg">'+esc(G.types[x.t].label)+'</div>')+'<span>'+esc(x.p.name)+'</span></div>'}).join('')+'</div>';
+  return h+'</div>';
+}
+function findPose(key){var r=null;G.order.forEach(function(t){gPoses(t).forEach(function(c){c.items.forEach(function(p){if(p.key===key)r={p:p,t:t}})})});return r}
+function rPoseView(){
+  var f=findPose(ui.poseKey);if(!f){ui.view=ui.poseBack||'uploads';return ui.view==='poses'?rPosesView():rUploads()}
+  return shead(G.types[f.t].label,'poseback')+gPose(f.p,f.t,null);
+}
+var NAVI={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',poses:'<circle cx="12" cy="4.5" r="2.2"/><path d="M12 7.5v7m0 0l-3.5 6.5m3.5-6.5l3.5 6.5M5.5 9.5l6.5 1 6.5-1"/>',prompts:'<path d="M3 5h13v9H8l-4 3.5V14H3z"/><path d="M19 9h2v9h-1v3l-3.5-3H11v-1.5"/>',uploads:'<path d="M3 8.5h3.5L8.5 6h7l2 2.5H21V19H3z"/><circle cx="12" cy="13.5" r="3.3"/>'};
+function navActive(){var v=ui.view;if(v==='pose')v=ui.poseBack||'uploads';return v==='poses'||v==='prompts'||v==='uploads'?v:'home'}
+function bnav(){var a=navActive();return '<nav class="bnav">'+[['home','Home'],['poses','Poses'],['prompts','Prompts'],['uploads','My uploads']].map(function(x){return '<button class="'+(a===x[0]?'on':'')+'" data-act="nav" data-g="'+x[0]+'"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+NAVI[x[0]]+'</svg><span>'+x[1]+'</span></button>'}).join('')+'</nav>'}
+
+/* ---------- photoshoot details ---------- */
+function startOf(w){if(w.start)return w.start;var c=null;w.timeline.forEach(function(x){if(!c&&/^(ceremony|session|arrive, say hello|guests arriving|registration)/i.test(x.title))c=x.time});return c||(w.timeline[0]&&w.timeline[0].time)||''}
+function whereVal(w){if(w.venueId)return 'v:'+w.venueId;for(var i=0;i<VENUES.length;i++)if(VENUES[i][0]===w.venue)return 'a:'+i;return ''}
+function rDetails(w){
+  var cl=w.contacts[0]||{},l=loc(w),T=typeOf(w),wv=whereVal(w);
+  var h='<div class="card dl">'+
+  '<label class="f"><span>Title</span><input data-w="couple" value="'+esc(w.couple)+'" placeholder="'+esc(T.namePh)+'"></label>'+
+  '<label class="f"><span>Session type</span><select data-w="type">'+Object.keys(TYPES).map(function(k){return '<option value="'+k+'"'+(k===w.type?' selected':'')+'>'+esc(TYPES[k].label)+'</option>'}).join('')+'</select></label>'+
+  '<div class="three"><label class="f"><span>When</span><input type="date" data-w="date" value="'+esc(w.date)+'"></label><label class="f"><span>'+esc(T.start)+'</span><input type="time" data-w="start" value="'+esc(startOf(w))+'"></label></div>'+
+  '<label class="f"><span>Client</span><input data-cl="name" value="'+esc(cl.name||'')+'" placeholder="Name"></label>'+
+  '<div class="three"><label class="f"><span>Phone</span><input type="tel" data-cl="phone" value="'+esc(cl.phone||'')+'"></label><label class="f"><span>Email</span><input type="email" data-w="clientEmail" value="'+esc(w.clientEmail||'')+'"></label></div>'+
+  ((cl.phone||w.clientEmail)?'<div class="row wrap" style="margin:-4px 0 12px;gap:6px">'+(cl.phone?'<a class="btn-a" href="tel:'+esc(telNum(cl.phone))+'">Call</a><a class="btn-a" href="sms:'+esc(telNum(cl.phone))+'">Text</a>':'')+(w.clientEmail?'<a class="btn-a" href="mailto:'+esc(w.clientEmail)+'">Email</a>':'')+'</div>':'')+
+  '<label class="f"><span>Where</span><select data-w="where">'+(wv?'':'<option value="">'+esc(w.venue||'Not chosen yet')+'</option>')+venueOptions(wv)+'</select></label>'+
+  '</div>';
+  h+='<div class="card dl rows">';
+  if(l.lat!=null)h+='<a class="drow" href="https://www.google.com/maps/dir/?api=1&amp;destination='+l.lat+','+l.lon+'">Get directions<span>›</span></a>';
+  h+='<button class="drow" data-act="showlight">Check golden hour times<span>'+(ui.showLight?'⌄':'›')+'</span></button>';
+  if(ui.showLight)h+='<div style="padding:10px 0 4px">'+rLight(w)+'<button class="full" data-act="wguide">Camera settings for this shoot</button></div>';
+  h+='<button class="drow" data-act="tab" data-tab="questionnaire">Questionnaire<span>'+((w.qfiles||[]).length?(w.qfiles.length+' saved ›'):'›')+'</span></button>';
+  h+='<button class="drow" data-act="tab" data-tab="venue">Venue details<span>›</span></button></div>';
+  h+='<div class="card"><label class="f"><span>Notes</span><textarea data-w="notes" placeholder="Anything else for this shoot…">'+esc(w.notes)+'</textarea></label>'+
+  '<label class="f" style="margin:0"><span>My goal for this session</span><textarea data-w="goal" placeholder="e.g. Get one big print-worthy portrait at golden hour">'+esc(w.goal||'')+'</textarea></label></div>';
+  h+='<button class="'+(ui.arm==='delw'?'armed':'danger')+' full" data-act="delw">'+(ui.arm==='delw'?'Tap again to delete this booking':'Delete this booking')+'</button>';
+  return h;
+}
+
+/* ---------- questionnaire files ---------- */
+var QX={pdf:'pdf',img:'jpg'};
+function dataUrlOf(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result))};r.onerror=function(){rej(r.error||new Error('read failed'))};r.readAsDataURL(file)})}
+function saveQFile(file,w){
+  var isPdf=/pdf/i.test(file.type)||/\.pdf$/i.test(file.name||''),id=uid(),kind=isPdf?'pdf':'img';
+  var p=isPdf?dataUrlOf(file):shrinkTo(file,2400);
+  return p.then(function(d){
+    var rec={id:id,name:file.name||(isPdf?'Questionnaire.pdf':'Questionnaire photo'),kind:kind,added:Date.now()};
+    if(!FS){rec.data=d;return rec}
+    return FS.writeFile({path:'q/'+id+'.'+QX[kind],data:d.split(',')[1],directory:'DATA',recursive:true}).then(function(r){rec.uri=r.uri;return rec});
+  }).then(function(rec){if(!Array.isArray(w.qfiles))w.qfiles=[];w.qfiles.push(rec);persist();return rec});
+}
+function shrinkTo(file,m){
+  return new Promise(function(res,rej){var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){var w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,m/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',0.88))};
+    img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('That file isn’t a PDF or an image the app can open'))};img.src=url});
+}
+function qBytes(f){
+  if(f.data)return Promise.resolve(f.data.split(',')[1]).then(b64ToBytes);
+  return FS.readFile({path:'q/'+f.id+'.'+QX[f.kind],directory:'DATA'}).then(function(r){return b64ToBytes(r.data)});
+}
+function b64ToBytes(s){var bin=atob(s),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
+function qDrop(f){if(FS&&f.uri)FS.deleteFile({path:'q/'+f.id+'.'+QX[f.kind],directory:'DATA'}).catch(function(){})}
+function pdfLib(){return import('./pdfjs/pdf.min.js').then(function(l){return import('./pdfjs/pdf.worker.min.js').then(function(wk){globalThis.pdfjsWorker=wk;l.GlobalWorkerOptions.workerSrc='./pdfjs/pdf.worker.min.js';return l})})}
+function rQuest(w){
+  var fs=w.qfiles||[],h='<div class="card"><h3>Questionnaire</h3><p class="small muted" style="margin:4px 0 10px">Save the completed questionnaire here: the PDF from Pixieset, or screenshots. It stays on your phone, so you can read it at the shoot without signal.</p><button class="gold full" data-act="qup"'+(ui.qBusy?' disabled':'')+'>'+(ui.qBusy?'Saving…':'Upload questionnaire')+'</button></div>';
+  h+=fs.map(function(f){return '<div class="card"><div class="row between"><div class="grow"><b>'+esc(f.name)+'</b><div class="small muted">'+(f.kind==='pdf'?'PDF':'Image')+' · added '+new Date(f.added).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</div></div></div><div class="row wrap" style="margin-top:10px;gap:6px"><button class="sm primary" data-act="qview" data-g="'+f.id+'">View</button>'+(f.kind==='pdf'?'<button class="sm" data-act="qfill" data-g="'+f.id+'"'+(ui.pdfBusy?' disabled':'')+'>Fill in the booking from it</button>':'')+'<button class="sm '+(ui.arm==='qdel'+f.id?'armed':'danger')+'" data-act="qdel" data-g="'+f.id+'">'+(ui.arm==='qdel'+f.id?'Tap again':'Delete')+'</button></div></div>'}).join('');
+  h+='<button class="ghost full" data-act="import">Paste the answers as text instead</button>';
+  return h;
+}
+function qFind(w,id){return (w&&w.qfiles||[]).filter(function(x){return x.id===id})[0]||null}
+function rQView(){
+  var w=W(),f=qFind(w,ui.qId);if(!f){ui.view='wed';return rWed()}
+  return shead(f.name,'backwed')+'<div id="qpages" class="qpages"><div class="empty">Opening…</div></div>'+(SHARE&&FS?'<button class="full" data-act="qshare" style="margin-top:12px">Open in another app</button>':'');
+}
+function qFill(){
+  var box=document.getElementById('qpages');if(!box)return;var w=W(),f=qFind(w,ui.qId);if(!f)return;
+  if(ui.qCache&&ui.qCache.id===f.id){box.innerHTML='';ui.qCache.nodes.forEach(function(n){box.appendChild(n)});return}
+  if(f.kind==='img'){var im=new Image();im.src=photoSrc(f);im.alt='';ui.qCache={id:f.id,nodes:[im]};box.innerHTML='';box.appendChild(im);return}
+  if(ui.qLoading===f.id)return;ui.qLoading=f.id;
+  var lib;pdfLib().then(function(l){lib=l;return qBytes(f)}).then(function(bytes){return lib.getDocument({data:bytes,isEvalSupported:false,useWorkerFetch:false}).promise}).then(function(doc){
+    var nodes=[],chain=Promise.resolve(),wpx=Math.min(1400,(box.clientWidth||360)*(window.devicePixelRatio||2));
+    for(var i=1;i<=doc.numPages;i++)(function(n){chain=chain.then(function(){return doc.getPage(n).then(function(pg){var v1=pg.getViewport({scale:1}),vp=pg.getViewport({scale:wpx/v1.width});var c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;nodes.push(c);var b=document.getElementById('qpages');if(b){if(n===1)b.innerHTML='';b.appendChild(c)}return pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise})})})(i);
+    return chain.then(function(){ui.qCache={id:f.id,nodes:nodes};ui.qLoading=null});
+  }).catch(function(e){ui.qLoading=null;var b=document.getElementById('qpages');if(b)b.innerHTML='<div class="card empty">Couldn’t open it: '+esc(e&&e.message||e)+'</div>'});
+}
 function msg(){return ui.msg?'<div class="msg">'+esc(ui.msg)+' <button class="ghost sm" data-act="dismiss">OK</button></div>':''}
 function back(label,act){return '<button class="ghost" data-act="'+(act||'home')+'" style="padding-left:0">‹ '+esc(label||'Bookings')+'</button>'}
 function render(){
@@ -710,20 +887,27 @@ function render(){
   else if(ui.view==='mileage')h=rMileage();
   else if(ui.view==='settings')h=rSettings();
   else if(ui.view==='guide')h=rGuide();
+  else if(ui.view==='poses')h=rPosesView();
+  else if(ui.view==='prompts')h=rPromptsView();
+  else if(ui.view==='uploads')h=rUploads();
+  else if(ui.view==='pose')h=rPoseView();
+  else if(ui.view==='qview'&&W())h=rQView();
   else if(ui.view==='leads')h=rLeads();
   else if(ui.view==='lead'&&L(ui.leadId))h=rLead();
   else{ui.view='home';h=rHome()}
-  app.innerHTML=h+viewer();
+  app.innerHTML=h+viewer()+bnav();
+  app.querySelectorAll('.utabs').forEach(function(u){var o=u.querySelector('.on');if(o)u.scrollLeft=o.offsetLeft-(u.clientWidth-o.offsetWidth)/2});
+  if(ui.view==='qview')qFill();
 }
 function rHome(){
   var t=todayStr(),list=S.weddings.filter(function(w){return !ui.filter||w.type===ui.filter}).slice().sort(function(a,b){return (a.date||'9999').localeCompare(b.date||'9999')});
   var up=list.filter(function(w){return !w.date||w.date>=t}),past=list.filter(function(w){return w.date&&w.date<t}).reverse();
-  var h=msg()+'<div class="row between" style="margin:4px 0 12px"><h1>Bookings</h1><button class="primary" data-act="new">+ Add</button></div>';
+  var h=msg()+'<div class="row between" style="margin:4px 0 12px"><div class="row" style="gap:10px"><img src="logo.svg" alt="" style="width:38px;height:38px"><h1>Bookings</h1></div><button class="primary" data-act="new">+ Add</button></div>';
   var types=['wedding','family','event'].filter(function(k){return S.weddings.some(function(w){return w.type===k})});
   if(types.length>1)h+='<div class="tabs" style="position:static"><button class="tab'+(!ui.filter?' on':'')+'" data-act="filter" data-f="">All</button>'+types.map(function(k){return '<button class="tab'+(ui.filter===k?' on':'')+'" data-act="filter" data-f="'+k+'">'+{wedding:'Weddings',family:'Families',event:'Events'}[k]+'</button>'}).join('')+'</div>';
   var lt=todayStr(),lopen=S.leads.filter(function(l){return l.status==='new'||l.status==='contacted'}),ldue=lopen.filter(function(l){return l.followUp&&l.followUp<=lt});
   h+='<div class="card"><div class="row between"><div><b>Enquiries</b><div class="small muted">'+(lopen.length?lopen.length+' open'+(ldue.length?' \u00b7 <span class="warn">'+ldue.length+' to follow up</span>':''):'Someone asking in person? Take their details.')+'</div></div><div class="row">'+(S.leads.length?'<button class="sm" data-act="leads">View</button>':'')+'<button class="sm gold" data-act="newlead" style=\"white-space:nowrap\">+ Enquiry</button></div></div></div>';
-  h+='<div class="card light"><b>Shoot guide</b><div class="small muted">Camera settings, poses, prompts and places for every kind of shoot.</div><div class="guide2"><button data-act="guide" data-g="settings">Camera settings</button><button data-act="guide" data-g="poses">Poses &amp; prompts</button></div></div>';
+  h+='<div class="card light"><b>Shoot guide</b><div class="small muted">Camera settings and places to shoot for every kind of session.</div><div class="guide2"><button data-act="guide" data-g="settings">Camera settings</button><button data-act="guide" data-g="places">Places</button></div></div>';
   var due=[];S.weddings.forEach(function(w){w.after.forEach(function(x){if(!x.done&&w.date&&w.date<=t){var dd=addDays(w.date,+x.offset||0);if(dd<=addDays(t,3))due.push({w:w,x:x,d:dd})}})});
   due.sort(function(a,b){return a.d.localeCompare(b.d)});
   if(due.length)h+='<div class="card"><div class="row between"><b>After-shoot jobs due</b><span class="pill'+(due.some(function(o){return o.d<t})?' red':'')+'">'+due.length+'</span></div>'+due.slice(0,5).map(function(o){return '<div class="item tap" data-act="openafter" data-id="'+o.w.id+'"><div class="txt grow"><div>'+esc(o.x.text)+'</div><div class="small muted">'+esc(o.w.couple)+'</div></div><span class="pill'+(o.d<t?' red':'')+'">'+(o.d<t?'Overdue':o.d===t?'Today':shortDate(o.d))+'</span></div>'}).join('')+'</div>';
@@ -747,40 +931,45 @@ function venueOptions(sel){
 function rNew(){
   var ty=ui.newType||'wedding',T=TYPES[ty],P=TPLS[ty],pf=ui.prefill||{};
   var p=Object.keys(P).map(function(k){return '<option value="'+k+'"'+(k===T.pkgDef?' selected':'')+'>'+esc(P[k].label)+'</option>'}).join('');
-  return '<div class="row between" style="margin:4px 0 12px"><h1>New booking</h1><button class="ghost" data-act="home">Cancel</button></div>'+
-  '<div class="tabs" style="position:static">'+Object.keys(TYPES).map(function(k){return '<button class="tab'+(k===ty?' on':'')+'" data-act="newtype" data-t="'+k+'">'+esc(TYPES[k].label)+'</button>'}).join('')+'</div>'+
-  '<form id="nf" class="card"><input type="hidden" name="type" value="'+ty+'"><label class="f"><span>'+esc(T.name)+'</span><input name="couple" placeholder="'+esc(T.namePh)+'" value="'+esc(pf.name||'')+'" required></label>'+
-  '<label class="f"><span>Date</span><input type="date" name="date" required></label>'+
-  '<label class="f"><span>Venue or area</span><select name="where"><option value="">Not sure yet</option>'+venueOptions('')+'</select></label>'+
-  '<label class="f"><span>Venue name (if it’s not in your list)</span><input name="venueName" placeholder="Leave blank to use the choice above" value="'+esc(pf.where||'')+'"></label>'+
-  '<label class="f"><span>'+esc(T.start)+'</span><input type="time" name="ceremony" value="'+T.startDef+'" required></label>'+
-  '<label class="f"><span>Coverage</span><select name="pkg">'+(pf.pet?p.replace(' selected','').replace('value="pet"','value="pet" selected'):p)+'</select></label>'+
+  return '<form id="nf"><div class="shead"><button class="ghost sb" type="button" data-act="home" aria-label="Back">‹</button><div class="st">Photoshoot details</div><button class="ghost sb save" type="submit">Save</button></div>'+
+  '<div class="card dl"><input type="hidden" name="type" value="'+ty+'">'+
+  '<label class="f"><span>Title</span><input name="couple" placeholder="'+esc(T.namePh)+'" value="'+esc(pf.name||'')+'" required></label>'+
+  '<label class="f"><span>Session type</span><select data-newtype="1">'+Object.keys(TYPES).map(function(k){return '<option value="'+k+'"'+(k===ty?' selected':'')+'>'+esc(TYPES[k].label)+'</option>'}).join('')+'</select></label>'+
+  '<div class="three"><label class="f"><span>When</span><input type="date" name="date" required></label><label class="f"><span>'+esc(T.start)+'</span><input type="time" name="ceremony" value="'+T.startDef+'" required></label></div>'+
   (pf.date?'<p class="small muted" style="margin-top:-6px">They said: '+esc(pf.date)+'</p>':'')+
-  '<p class="muted small">The timeline is built around the '+esc(T.start.toLowerCase())+'. If you have the questionnaire, you can fill in from it next.</p>'+
-  '<button class="primary full" type="submit">Create</button></form>';
+  '<label class="f"><span>Client</span><input name="client" placeholder="Name" value="'+esc(pf.client||'')+'"></label>'+
+  '<div class="three"><label class="f"><span>Phone</span><input type="tel" name="phone" value="'+esc(pf.phone||'')+'"></label><label class="f"><span>Email</span><input type="email" name="email" value="'+esc(pf.email||'')+'"></label></div>'+
+  '<label class="f"><span>Where</span><select name="where"><option value="">Not sure yet</option>'+venueOptions('')+'</select></label>'+
+  '<label class="f"><span>Or type the venue</span><input name="venueName" placeholder="If it’s not in the list" value="'+esc(pf.where||'')+'"></label>'+
+  '<label class="f"><span>Coverage</span><select name="pkg">'+(pf.pet?p.replace(' selected','').replace('value="pet"','value="pet" selected'):p)+'</select></label>'+
+  '</div><div class="card"><label class="f"><span>Notes</span><textarea name="notes"></textarea></label><label class="f" style="margin:0"><span>My goal for this session</span><textarea name="goal" style="min-height:70px"></textarea></label></div>'+
+  '<p class="muted small">The timeline, shot list and kit check are made from the session type and coverage. You can upload the questionnaire after saving.</p>'+
+  '<button class="primary full" type="submit">Save</button></form>';
 }
 function tabsHtml(w){
   function c(a){return a.filter(done).length+'/'+a.length}
   var t=todayStr(),late=w.date&&w.after.some(function(x){return !x.done&&addDays(w.date,+x.offset||0)<=t});
-  var T=[['day','Day',c(w.timeline)],['groups','Groups',c(w.groups)],['shots','Shots',c(w.shots)],['guide','Guide',''],['people','People',''],['venue','Venue',''],['kit','Kit',c(w.kit)],['after','After',c(w.after)],['ask','To ask',w.toAsk.length?w.toAsk.filter(function(x){return !x.done}).length+' left':''],['notes','Notes','']];
+  var T=[['details','Details',''],['poses','Poses',''],['prompts','Prompts',''],['questionnaire','Questionnaire',(w.qfiles||[]).length?String(w.qfiles.length):''],['day','Day',c(w.timeline)],['groups','Groups',c(w.groups)],['shots','Shots',c(w.shots)],['people','People',''],['venue','Venue',''],['kit','Kit',c(w.kit)],['after','After',c(w.after)],['ask','To ask',w.toAsk.length?w.toAsk.filter(function(x){return !x.done}).length+' left':'']];
   return '<div class="tabs">'+T.map(function(x){return '<button class="tab'+(ui.tab===x[0]?' on':'')+'" data-act="tab" data-tab="'+x[0]+'">'+x[1]+(x[2]?'<span class="n">'+x[2]+'</span>':'')+(x[0]==='after'&&late?'<span class="dot"></span>':'')+'</button>'}).join('')+'</div>';
 }
 function rWed(){
   var w=W(),dd=daysUntil(w.date),l=loc(w);
-  var noEdit=ui.tab==='venue'||ui.tab==='notes'||ui.tab==='ask'||ui.tab==='guide';
+  var noEdit=['venue','notes','ask','details','poses','prompts','questionnaire'].indexOf(ui.tab)>=0;
   var h=msg()+'<div class="row between" style="margin:4px 0 6px">'+back()+(noEdit?'':'<button class="'+(ui.edit?'primary':'')+'" data-act="edit">'+(ui.edit?'Done':'Edit')+'</button>')+'</div>';
   h+='<h1>'+esc(w.couple)+'</h1><div class="muted" style="margin:2px 0 14px">'+(w.type!=='wedding'?esc(typeOf(w).label)+' \u00b7 ':'')+esc(niceDate(w.date,true))+(l.name?' · '+esc(l.name):'')+(dd!=null&&dd>0?' · in '+dd+' day'+(dd===1?'':'s'):'')+'</div>';
   h+=tabsHtml(w);
   if(ui.tab==='day')h+=rDay(w);
   else if(ui.tab==='groups')h+=rGroupsTimer(w)+rList(w,'groups');
   else if(ui.tab==='shots')h+=rList(w,'shots');
-  else if(ui.tab==='guide')h+=guideBody(w);
+  else if(ui.tab==='details')h+=rDetails(w);
+  else if(ui.tab==='poses'||ui.tab==='prompts'){var gt=gTypesFor(w);if(gt.indexOf(ui.gType)<0)ui.gType=gt[0];if(gt.length>1)h+='<div class="tabs" style="position:static;margin-bottom:2px">'+gt.map(function(k){return gChip('gtype',k,k===ui.gType,esc(G.types[k].label))}).join('')+'</div>';h+=ui.tab==='poses'?poseList(ui.gType,w,ui.gCat==null?0:ui.gCat,'gcat'):promptList(ui.gType,ui.gPr,'gpr')}
+  else if(ui.tab==='questionnaire')h+=rQuest(w);
   else if(ui.tab==='kit')h+=rList(w,'kit');
   else if(ui.tab==='after')h+=rAfter(w);
   else if(ui.tab==='ask')h+=rAsk(w);
   else if(ui.tab==='people')h+=rPeople(w);
   else if(ui.tab==='venue')h+=rVenueTab(w);
-  else h+=rNotes(w);
+  else h+=rDetails(w);
   return h;
 }
 function rNow(w){
@@ -1214,7 +1403,7 @@ function showImport(txt,w){
   ui.imp=R;ui.pdfBusy=false;window.scrollTo(0,0);render();
 }
 function find(w,k,id){var a=w[k];for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
-function openWed(id,tab){ui.gCat=0;ui.gEdit=null;ui.view='wed';ui.id=id;ui.tab=tab||'day';ui.edit=false;ui.copyText=null;ui.img=null;ui.sunT=null;ui.live=false;stopLive();window.scrollTo(0,0);render()}
+function openWed(id,tab){ui.gCat=0;ui.gPr=0;ui.gEdit=null;ui.showLight=false;ui.view='wed';ui.id=id;var ow=null;S.weddings.forEach(function(x){if(x.id===id)ow=x});ui.tab=tab||(ow&&ow.date===todayStr()?'day':'details');ui.edit=false;ui.copyText=null;ui.img=null;ui.sunT=null;ui.live=false;stopLive();window.scrollTo(0,0);render()}
 function setWhere(w,val){
   if(!val)return;
   if(val.indexOf('v:')===0){var v=V(val.slice(2));if(v){w.venueId=v.id;w.venue=v.name;w.lat=v.lat;w.lon=v.lon}}
@@ -1239,9 +1428,22 @@ app.addEventListener('click',function(ev){
   if(a==='openlead'){ui.leadId=b.dataset.l;ui.view='lead';ui.msg='';window.scrollTo(0,0);return render()}
   if(a==='contacted'){var cl=L(ui.leadId);if(cl&&cl.status==='new'){cl.status='contacted';touch();setTimeout(render,300)}return}
   if(a==='dell'){if(ui.arm!=='dell'){ui.arm='dell';return render()}S.leads=S.leads.filter(function(x){return x.id!==ui.leadId});ui.arm=null;touch();ui.view='leads';return render()}
-  if(a==='lead2booking'){var bl=L(ui.leadId);if(!bl)return;ui.newType=bl.type==='pet'||bl.type==='family'?'family':bl.type==='event'?'event':'wedding';ui.prefill={name:bl.name,where:bl.where,date:bl.date,leadId:bl.id,pet:bl.type==='pet'};ui.view='new';ui.msg='';window.scrollTo(0,0);return render()}
+  if(a==='lead2booking'){var bl=L(ui.leadId);if(!bl)return;ui.newType=bl.type==='pet'||bl.type==='family'?'family':bl.type==='event'?'event':'wedding';ui.prefill={name:bl.name,client:bl.name,phone:bl.phone,email:bl.email,where:bl.where,date:bl.date,leadId:bl.id,pet:bl.type==='pet'};ui.view='new';ui.msg='';window.scrollTo(0,0);return render()}
   if(a==='filter'){ui.filter=b.dataset.f||null;return render()}
-  if(a==='guide'){ui.view='guide';ui.gSec=b.dataset.g||'settings';ui.gCat=0;ui.gEdit=null;ui.msg='';window.scrollTo(0,0);return render()}
+  if(a==='nav'){var nv2=b.dataset.g;ui.gEdit=null;ui.msg='';ui.edit=false;ui.live=false;stopLive();if(nv2==='poses'&&ui.view==='poses')ui.pType=null;if(nv2==='prompts'&&ui.view==='prompts')ui.prType=null;ui.view=nv2;window.scrollTo(0,0);return render()}
+  if(a==='ptype'){ui.pType=b.dataset.g;ui.pCat=0;window.scrollTo(0,0);return render()}
+  if(a==='pback'){ui.pType=null;ui.gEdit=null;window.scrollTo(0,0);return render()}
+  if(a==='pcat'){ui.pCat=b.dataset.g==='fav'?'fav':+b.dataset.g;window.scrollTo(0,0);return render()}
+  if(a==='prtype'){ui.prType=b.dataset.g;ui.prCat=0;window.scrollTo(0,0);return render()}
+  if(a==='prback'){ui.prType=null;window.scrollTo(0,0);return render()}
+  if(a==='prcat'){ui.prCat=+b.dataset.g;window.scrollTo(0,0);return render()}
+  if(a==='gpr'){ui.gPr=+b.dataset.g;return render()}
+  if(a==='utype'){ui.uType=b.dataset.g;window.scrollTo(0,0);return render()}
+  if(a==='openpose'){ui.poseKey=b.dataset.g;ui.poseBack=ui.view;ui.view='pose';ui.gEdit=null;window.scrollTo(0,0);return render()}
+  if(a==='poseback'){ui.view=ui.poseBack||'uploads';ui.gEdit=null;return render()}
+  if(a==='gback'){ui.view='wed';ui.id=ui.gFrom;ui.gFrom=null;return render()}
+  if(a==='wguide'){ui.gFrom=ui.id;ui.view='guide';ui.gSec='settings';ui.gType=null;window.scrollTo(0,0);return render()}
+  if(a==='guide'){ui.gFrom=null;ui.view='guide';ui.gSec=b.dataset.g||'settings';ui.gCat=0;ui.gEdit=null;ui.msg='';window.scrollTo(0,0);return render()}
   if(a==='gtype'){ui.gType=b.dataset.g;ui.gCat=0;ui.gEdit=null;return render()}
   if(a==='gsec'){ui.gSec=b.dataset.g;ui.gEdit=null;return render()}
   if(a==='gcat'){ui.gCat=b.dataset.g==='fav'?'fav':+b.dataset.g;ui.gEdit=null;return render()}
@@ -1250,10 +1452,10 @@ app.addEventListener('click',function(ev){
   if(a==='gphoto'){pickPhoto({kind:'pose',key:b.dataset.g});return}
   if(a==='gphrm'){var pk2=b.dataset.g;if(S.posePhotos[pk2]){dropPhoto(S.posePhotos[pk2]);delete S.posePhotos[pk2];persist()}return render()}
   if(a==='gview'){var vp=S.posePhotos[b.dataset.g];if(vp){ui.viewPh={src:photoSrc(vp),cap:''};render()}return}
-  if(a==='gnew'){var np2={id:uid(),type:ui.gType,name:'',how:'',say:'',lens:''};S.myPoses.push(np2);persist();ui.gEdit=np2.id;return render()}
-  if(a==='gedit'){ui.gEdit=b.dataset.g;return render()}
-  if(a==='gdone'){ui.gEdit=null;return render()}
-  if(a==='gdel'){if(ui.arm!=='gdel'){ui.arm='gdel';return render()}var dk='my:'+b.dataset.g;if(S.posePhotos[dk]){dropPhoto(S.posePhotos[dk]);delete S.posePhotos[dk]}delete S.favPoses[dk];S.myPoses=S.myPoses.filter(function(x){return x.id!==b.dataset.g});ui.arm=null;ui.gEdit=null;persist();return render()}
+  if(a==='gnew'){var nt2=ui.view==='poses'?ui.pType:ui.view==='uploads'?(ui.uType&&ui.uType!=='all'?ui.uType:'wedding'):ui.gType;var cc=ui.view==='poses'&&ui.pCat!=='fav'?(gPoses(nt2)[ui.pCat||0]||{}):{};var np2={id:uid(),type:nt2||'wedding',cat:b.dataset.g||(cc.mine?'':cc.name)||'',name:'',how:'',say:'',lens:''};S.myPoses.push(np2);persist();ui.gEdit=np2.id;if(ui.view!=='wed'){ui.poseKey='my:'+np2.id;ui.poseBack=ui.view==='pose'?ui.poseBack:ui.view;ui.view='pose';window.scrollTo(0,0)}return render()}
+  if(a==='gedit'){ui.gEdit=b.dataset.g;if(ui.view==='poses'||ui.view==='uploads'){ui.poseKey='my:'+b.dataset.g;ui.poseBack=ui.view;ui.view='pose';window.scrollTo(0,0)}return render()}
+  if(a==='gdone'){ui.gEdit=null;if(ui.view==='pose'&&ui.poseBack==='poses'){var dp=findPose(ui.poseKey);if(dp){ui.pType=dp.t;ui.view='poses'}}return render()}
+  if(a==='gdel'){if(ui.arm!=='gdel'){ui.arm='gdel';return render()}var dk='my:'+b.dataset.g;if(S.posePhotos[dk]){dropPhoto(S.posePhotos[dk]);delete S.posePhotos[dk]}delete S.favPoses[dk];S.myPoses=S.myPoses.filter(function(x){return x.id!==b.dataset.g});ui.arm=null;ui.gEdit=null;persist();if(ui.view==='pose')ui.view=ui.poseBack||'uploads';return render()}
   if(a==='home'){ui.view='home';ui.edit=false;ui.copyText=null;ui.img=null;ui.live=false;stopLive();window.scrollTo(0,0);return render()}
   if(a==='backup'||a==='venues'||a==='mileage'||a==='settings'){ui.view=a;ui.copyText=null;ui.msg='';ui.year=null;window.scrollTo(0,0);return render()}
   if(a==='open')return openWed(b.dataset.id);
@@ -1296,6 +1498,14 @@ app.addEventListener('click',function(ev){
     S={v:1,updatedAt:0,weddings:data.weddings,leads:Array.isArray(data.leads)?data.leads:[],venues:Array.isArray(data.venues)?data.venues:[],settings:Object.assign({},DEF_SETTINGS,data.settings||{}),myPoses:data.myPoses,favPoses:data.favPoses,posePhotos:data.posePhotos};gEnsure();
     S.weddings.forEach(migrate);ui.arm=null;ui.restoreText='';touch();ui.view='home';ui.msg='Restored '+S.weddings.length+' booking'+(S.weddings.length===1?'':'s')+'.';return render();
   }
+  if(w&&a==='showlight'){ui.showLight=!ui.showLight;return render()}
+  if(w&&a==='qup'){var qi=document.getElementById('qfile');qi.value='';qi.click();return}
+  if(w&&a==='qview'){ui.qId=b.dataset.g;ui.qCache=null;ui.view='qview';window.scrollTo(0,0);return render()}
+  if(w&&a==='qdel'){var qk='qdel'+b.dataset.g;if(ui.arm!==qk){ui.arm=qk;return render()}var qf=qFind(w,b.dataset.g);if(qf){qDrop(qf);w.qfiles=w.qfiles.filter(function(x){return x!==qf})}ui.arm=null;persist();return render()}
+  if(w&&a==='qshare'){var qs=qFind(w,ui.qId);if(qs)qBytes(qs).then(function(u){var bin='';for(var i=0;i<u.length;i+=8192)bin+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return shareFile(qs.kind==='pdf'?'questionnaire.pdf':'questionnaire.jpg',btoa(bin),qs.kind==='pdf'?'application/pdf':'image/jpeg',w.couple+' questionnaire')});return}
+  if(w&&a==='qfill'){var qf2=qFind(w,b.dataset.g);if(!qf2)return;ui.pdfBusy=true;ui.msg='Reading the questionnaire…';render();
+    qBytes(qf2).then(function(u){return pdfText(new Blob([u],{type:'application/pdf'}),function(t){ui.msg=t+'…';render()})}).then(function(t){ui.pdfBusy=false;if(!t.trim())throw new Error('no text found in the PDF');ui.msg='';ui.view='import';showImport(t,w)})
+    .catch(function(e){ui.pdfBusy=false;ui.msg='Couldn’t read it: '+(e&&e.message||e);render()});return}
   if(!w)return;
   if(a==='tab'){ui.tab=b.dataset.tab;ui.copyText=null;ui.img=null;ui.pdfUrl=null;if(ui.tab==='venue'||ui.tab==='notes')ui.edit=false;if(ui.tab!=='day'){ui.live=false;stopLive()}return render()}
   if(a==='edit'){if(ui.edit)sortTimeline(w);ui.edit=!ui.edit;ui.img=null;return render()}
@@ -1408,7 +1618,7 @@ app.addEventListener('change',function(ev){
   }
   if(el.dataset.pick&&ui.imp){ui.imp[el.dataset.pick][+el.dataset.ix].off=!el.checked;return}
   if(el.dataset.unpick!=null&&ui.imp){ui.imp.unOff=ui.imp.unOff||{};ui.imp.unOff[+el.dataset.unpick]=!el.checked;return}
-  if(el.dataset.gp){S.myPoses.forEach(function(x){if(x.id===el.dataset.id)x[el.dataset.gp]=el.value});persist();return}
+  if(el.dataset.gp){S.myPoses.forEach(function(x){if(x.id===el.dataset.id){x[el.dataset.gp]=el.value;if(el.dataset.gp==='type')x.cat=''}});persist();if(el.tagName==='SELECT')render();return}
   if(el.dataset.cap){var cl=photoList(el.dataset.o);if(cl)cl.forEach(function(x){if(x.id===el.dataset.cap)x.cap=el.value});persist();return}
   if(el.dataset.lf){var lf=L(ui.leadId);if(!lf)return;var k2=el.dataset.lf;
     if(k2==='consent'){lf.consent=el.checked;lf.consentAt=el.checked?Date.now():null}else lf[k2]=el.value;
@@ -1417,7 +1627,9 @@ app.addEventListener('change',function(ev){
   if(el.dataset.planpriv){ui.planPriv=el.checked;return}
   if(el.dataset.wetpick&&ui.imp){ui.imp.wetOff=!el.checked;return}
   if(el.dataset.rep&&ui.imp){ui.imp['rep_'+el.dataset.rep]=el.checked;return}
+  if(el.dataset.newtype){var fm=document.getElementById('nf'),keep={};if(fm)new FormData(fm).forEach(function(v,k){keep[k]=v});ui.newType=el.value;ui.prefill=Object.assign({},ui.prefill||{},{name:keep.couple,client:keep.client,phone:keep.phone,email:keep.email,where:keep.venueName});return render()}
   var w=W();if(!w)return;
+  if(el.dataset.cl){if(!w.contacts.length)w.contacts.push({id:uid(),role:typeOf(w).name,name:'',phone:''});w.contacts[0][el.dataset.cl]=el.value;touch();return render()}
   if(el.dataset.sun){ui.sunT=el.value;return render()}
   if(el.dataset.al){w.alerts[el.dataset.al]=+el.value;touch();return render()}
   if(el.dataset.w){
@@ -1426,8 +1638,9 @@ app.addEventListener('change',function(ev){
     if(fw==='lat'||fw==='lon'){var nn=parseFloat(String(val).replace(',','.'));w[fw]=isNaN(nn)?null:nn;w.weather=null}
     else if(fw==='miles'){w.miles=val===''?null:+val}
     else if(fw==='date'){w.date=val;w.weather=null}
+    else if(fw==='start'){var o0=toMin(startOf(w)),n0=toMin(val);if(o0!=null&&n0!=null&&n0!==o0)w.timeline.forEach(function(x){x.time=fromMin(toMin(x.time)+n0-o0)});w.start=val}
     else w[fw]=val;
-    touch();if(fw!=='notes'&&fw!=='wet')render();
+    touch();if(fw!=='notes'&&fw!=='wet'&&fw!=='goal'&&fw!=='couple'&&fw!=='clientEmail')render();
     return;
   }
   if(el.dataset.k&&el.dataset.i&&el.dataset.f){var it=find(w,el.dataset.k,el.dataset.i);if(it){it[el.dataset.f]=el.dataset.f==='offset'?(+el.value||0):el.value;touch()}}
@@ -1450,6 +1663,17 @@ document.getElementById('jsonpick').addEventListener('change',function(ev){
     ui.restoreText=t;ui.arm='imp';ui.msg='Backup from '+(d.updatedAt?new Date(d.updatedAt).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'an unknown date')+' with '+d.weddings.length+' booking'+(d.weddings.length===1?'':'s')+'. Tap the red button to replace everything with it.';render()};
   r.onerror=function(){ui.msg='Couldn’t open that file.';render()};r.readAsText(f);
 });
+document.getElementById('qfile').addEventListener('change',function(ev){
+  var f=ev.target.files&&ev.target.files[0],w=W();if(!f||!w)return;
+  ui.qBusy=true;render();
+  saveQFile(f,w).then(function(rec){ui.qBusy=false;ui.msg=rec.kind==='pdf'?'Saved. Tap “Fill in the booking from it” to add the answers to this booking.':'Saved.';render()})
+  .catch(function(e){ui.qBusy=false;ui.msg='Couldn’t save it: '+(e&&e.message||e);render()});
+});
+var swX=null,swY=null;
+app.addEventListener('touchstart',function(e){if(!e.target.closest('.swipe')||e.touches.length!==1){swX=null;return}swX=e.touches[0].clientX;swY=e.touches[0].clientY},{passive:true});
+app.addEventListener('touchend',function(e){if(swX==null)return;var t=e.changedTouches[0],dx=t.clientX-swX,dy=t.clientY-swY;swX=null;
+  if(Math.abs(dx)<70||Math.abs(dx)<2*Math.abs(dy))return;var u=app.querySelector('.utabs');if(!u)return;var on=u.querySelector('.on');if(!on)return;
+  var nx=dx<0?on.nextElementSibling:on.previousElementSibling;if(nx){ui.slide=dx<0?'l':'r';nx.click()}},{passive:true});
 document.getElementById('qpdf').addEventListener('change',function(ev){
   var el=ev.target;{
     var wq=W(),file=el.files&&el.files[0];
@@ -1457,6 +1681,7 @@ document.getElementById('qpdf').addEventListener('change',function(ev){
     if(!wq)return;
     var last='Starting',finished=false,timedOut=false;
     ui.pdfBusy=true;ui.msg='Reading '+(file.name||'the PDF')+'…';render();
+    if(!(wq.qfiles||[]).some(function(x){return x.name===file.name}))saveQFile(file,wq).catch(function(){});
     var step=function(t){last=t;if(!finished){ui.msg=t+'…';render()}};
     var timer=setTimeout(function(){if(finished)return;finished=true;timedOut=true;ui.pdfBusy=false;ui.msg='Reading the PDF stopped at: '+last+'. Please send me a screenshot of this message, and use paste for now.';render()},30000);
     pdfText(file,step).then(function(t){if(finished)return;finished=true;clearTimeout(timer);if(!t.trim())throw new Error('no text found in the PDF');ui.msg='';showImport(t,wq)})
@@ -1466,7 +1691,7 @@ document.getElementById('qpdf').addEventListener('change',function(ev){
 app.addEventListener('input',function(ev){
   var el=ev.target,w=W();
   if(el.dataset.lf==='notes'){var ln2=L(ui.leadId);if(ln2){ln2.notes=el.value;persist()}return}
-  if(w&&(el.dataset.w==='notes'||el.dataset.w==='wet')){w[el.dataset.w]=el.value;persist();return}
+  if(w&&(el.dataset.w==='notes'||el.dataset.w==='wet'||el.dataset.w==='goal')){w[el.dataset.w]=el.value;persist();return}
   if(w&&el.dataset.k==='toAsk'&&el.dataset.f==='answer'){var it=find(w,'toAsk',el.dataset.i);if(it){it.answer=el.value;persist()}return}
   if(el.dataset.vf&&el.tagName==='TEXTAREA'){var v=V(ui.venueId);if(v){v[el.dataset.vf]=el.value;persist()}}
 });
@@ -1488,6 +1713,11 @@ if(APP){
   APP.addListener('backButton',function(){
     if(ui.viewPh){ui.viewPh=null;return render()}
     if(ui.arm){ui.arm=null;return render()}
+    if(ui.view==='pose'){ui.view=ui.poseBack||'uploads';ui.gEdit=null;return render()}
+    if(ui.view==='poses'&&ui.pType){ui.pType=null;return render()}
+    if(ui.view==='prompts'&&ui.prType){ui.prType=null;return render()}
+    if(ui.view==='qview'){ui.view='wed';return render()}
+    if(ui.view==='guide'&&ui.gFrom){ui.view='wed';ui.id=ui.gFrom;ui.gFrom=null;return render()}
     if(ui.view==='import'){if(ui.imp){ui.imp=null;return render()}ui.view='wed';return render()}
     if(ui.view==='venue'){ui.view=ui.retWed?'wed':'venues';return render()}
     if(ui.view==='lead'){ui.view='leads';return render()}
