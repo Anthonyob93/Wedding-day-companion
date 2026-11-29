@@ -2,7 +2,7 @@
   "name": "wedding-day-companion",
   "version": "1.0.0",
   "private": true,
-  "description": "OB Photography wedding day companion",
+  "description": "OB Photography shoot day companion",
   "dependencies": {
     "@capacitor/android": "^6.2.0",
     "@capacitor/app": "^6.0.0",
