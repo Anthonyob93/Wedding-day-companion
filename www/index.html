@@ -139,7 +139,50 @@ details.card summary{cursor:pointer}
 .drow span{color:var(--muted);font-weight:400}
 .qpages canvas,.qpages img{width:100%;display:block;background:#fff;border:1px solid var(--line);border-radius:6px;margin:0 0 10px}
 .card.pr{padding:12px}
-</style></head><body><div id="app"></div><input type="file" accept=".json,application/json,text/plain" id="jsonpick" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true"><input type="file" accept="image/*" id="imgpick" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true"><input type="file" accept="application/pdf,.pdf" id="qpdf" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true"><input type="file" accept="application/pdf,.pdf,image/*" id="qfile" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true"><script src="guide-data.js"></script><script>
+.hhead{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
+.hhead img{width:44px;height:44px}
+.hbrand{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:600;letter-spacing:.02em;line-height:1}
+.hdate{font-size:13px;color:var(--muted);margin-top:3px}
+.hnew{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;background:var(--ink);color:#fff;border:0;display:flex;align-items:center;justify-content:center}
+.hgreet{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.hero{background:linear-gradient(150deg,#1A1A1A 0%,#2B2520 60%,#4A3B26 100%);color:#FBF7F1;border-radius:18px;padding:18px;margin:0 0 12px;cursor:pointer;box-shadow:0 6px 18px rgba(26,26,26,.18)}
+.hero .hk{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#C9A35E}
+.hpill{font-size:12px;background:rgba(201,163,94,.18);color:#E3C58A;border-radius:999px;padding:4px 10px}
+.htitle{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:600;margin-top:8px;line-height:1.05}
+.hsub{font-size:14px;color:#CFC6B8;margin-top:4px}
+.hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;border-top:1px solid rgba(255,255,255,.1);padding-top:12px}
+.hstats b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;color:#fff}
+.hstats span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#A79E90}
+.hloc{display:flex;align-items:center;gap:6px;font-size:13px;color:#CFC6B8;margin-top:12px}
+.empty-hero{cursor:default}
+.hbtn{margin-top:14px;background:#C9A35E;color:#1A1A1A;border:0;font-weight:600}
+.today{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:14px;color:var(--muted)}
+.today svg{color:var(--gold);flex:none}
+.today b{color:var(--ink);font-variant-numeric:tabular-nums}
+.today small{font-size:11px;margin-right:4px}
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px}
+.qa{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 2px 10px;font-size:12px;font-weight:500;line-height:1.15;min-height:0;text-align:center}
+.qa .qi{position:relative;width:40px;height:40px;border-radius:12px;background:var(--goldsoft);color:#7A5B25;display:flex;align-items:center;justify-content:center}
+.badge{position:absolute;top:-5px;right:-7px;font-style:normal;font-size:11px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.badge.red{background:var(--warn)}
+.hsec{display:flex;align-items:baseline;justify-content:space-between;margin:6px 2px 8px}
+.hsec h2{font-size:22px}
+.card.flat{box-shadow:none}
+.card.list{padding:4px 14px}
+.brow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.brow:first-child{border-top:0}
+.bdate{width:48px;flex:none;text-align:center;border-radius:10px;background:var(--goldsoft);padding:6px 0}
+.bdate b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1}
+.bdate span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#7A5B25}
+.btitle{font-weight:600}
+.chev{color:var(--muted);font-size:22px}
+.brow .prog{margin-top:6px}
+.hline{display:flex;justify-content:space-between;align-items:center;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 0 12px;text-align:left}
+.hline span:last-child{color:var(--muted)}
+input.credit{min-height:34px;padding:6px 10px;font-size:13px;margin:-4px 0 10px;color:var(--muted);border-style:dashed}
+a.btn-a.sm{padding:6px 10px;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+.tile span small{display:block;font-size:10px;font-weight:400;text-transform:none;letter-spacing:0;opacity:.85;margin-top:2px}
+</style></head><body><div id="app"></div><input type="file" accept=".json,application/json,text/plain" id="jsonpick" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true"><input type="file" accept="image/*" id="imgpick" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true"><input type="file" accept="application/pdf,.pdf" id="qpdf" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true"><input type="file" accept="application/pdf,.pdf,image/*" id="qfile" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true"><script src="guide-data.js"></script><script src="guide-more.js"></script><script>
 (function(){
 'use strict';
 var LS='obwd-v1';
@@ -654,8 +697,8 @@ function gTypesFor(w){if(!w)return G.order;if(w.type==='wedding')return ['weddin
 function pKey(type,name){return type+':'+name}
 function gPoses(type){
   var T=G.types[type];if(!T)return [];
-  var cats=T.poses.map(function(c){return {name:c[0],items:c[1].map(function(p){return {key:pKey(type,p[0]),name:p[0],how:p[1],say:p[2],lens:p[3]}})}});
-  var mine=[];S.myPoses.filter(function(p){return p.type===type}).forEach(function(p){var o={key:'my:'+p.id,id:p.id,name:p.name||'Untitled pose',how:p.how,say:p.say,lens:p.lens,mine:true},hit=null;cats.forEach(function(c){if(p.cat&&c.name===p.cat)hit=c});if(hit)hit.items.push(o);else mine.push(o)});
+  var cats=T.poses.map(function(c){return {name:c[0],items:c[1].map(function(p){return {key:pKey(type,p[0]),name:p[0],how:p[1],say:p[2],lens:p[3],q:p[4]||(T.q&&T.q[p[0]])||''}})}});
+  var mine=[];S.myPoses.filter(function(p){return p.type===type}).forEach(function(p){var o={key:'my:'+p.id,id:p.id,name:p.name||'Untitled pose',how:p.how,say:p.say,lens:p.lens,mine:true,q:p.name?(T.label+' '+p.name+' pose'):''},hit=null;cats.forEach(function(c){if(p.cat&&c.name===p.cat)hit=c});if(hit)hit.items.push(o);else mine.push(o)});
   cats.push({name:'Yours',items:mine,mine:true});
   return cats;
 }
@@ -693,11 +736,12 @@ function gPose(p,type,w){
     (ph?'<img class="preview" src="'+esc(photoSrc(ph))+'" alt="">':'')+
     '<div class="row wrap" style="margin-top:8px"><button class="sm" data-act="gphoto" data-g="'+esc(p.key)+'">'+(ph?'Change photo':'Add reference photo')+'</button>'+(ph?'<button class="sm danger" data-act="gphrm" data-g="'+esc(p.key)+'">Remove photo</button>':'')+'<button class="sm '+(ui.arm==='gdel'?'armed':'danger')+'" data-act="gdel" data-g="'+p.id+'">'+(ui.arm==='gdel'?'Tap again to delete':'Delete pose')+'</button><button class="sm primary" data-act="gdone">Done</button></div></div>';
   }
-  return '<div class="card pose">'+(ph?'<img class="pimg" src="'+esc(photoSrc(ph))+'" data-act="gview" data-g="'+esc(p.key)+'" alt="">':'')+
+  return '<div class="card pose">'+(ph?'<img class="pimg" src="'+esc(photoSrc(ph))+'" data-act="gview" data-g="'+esc(p.key)+'" alt=""><input class="credit" data-pcap="'+esc(p.key)+'" value="'+esc(ph.cap||'')+'" placeholder="Photo by… (who took it, or where it’s from)">':'')+
   '<div class="row between" style="align-items:flex-start"><h3 class="grow">'+esc(p.name)+'</h3><button class="heart'+(fav?' on':'')+'" data-act="gfav" data-g="'+esc(p.key)+'" aria-label="Favourite">'+(fav?'♥':'♡')+'</button></div>'+
   (p.how?'<div style="margin-top:4px">'+esc(p.how)+'</div>':'')+
   (p.say?'<div class="say">“'+esc(p.say)+'”</div>':'')+
   '<div class="row wrap" style="margin-top:10px;gap:6px">'+(p.lens?'<span class="pill">'+esc(p.lens)+'</span>':'')+'<span class="grow"></span>'+
+  (p.q?'<a class="btn-a sm ex" href="https://www.pinterest.co.uk/search/pins/?q='+encodeURIComponent(p.q)+'">Examples ↗</a>':'')+
   (w?'<button class="sm'+(added?'':' gold')+'" data-act="gadd" data-g="'+esc(p.name)+'"'+(added?' disabled':'')+'>'+(added?'On shot list':'+ Shot list')+'</button>':'')+
   (p.mine?'<button class="sm" data-act="gedit" data-g="'+p.id+'">Edit</button>':'<button class="sm" data-act="gphoto" data-g="'+esc(p.key)+'">'+(ph?'Change photo':'+ Photo')+'</button>')+
   '</div></div>';
@@ -790,7 +834,7 @@ function rUploads(){
   var tabs=[['all','All'+(all.length?' <span class="n">'+all.length+'</span>':'')]].concat(G.order.map(function(t){return [t,esc(G.types[t].label)]}));
   var h=shead('My uploads','home','gnew')+utabs(tabs,cur,'utype')+swipeOpen();
   if(!list.length)h+='<div class="card empty"><h3>Nothing here yet</h3><p>Add your own poses, or tap <b>+ Photo</b> on any pose to give it a reference picture. They’ll all collect here.</p><button class="gold" data-act="gnew">+ Add a pose</button></div>';
-  else h+='<div class="ugrid">'+list.map(function(x){var ph=S.posePhotos[x.p.key];return '<div class="tile" data-act="openpose" data-g="'+esc(x.p.key)+'">'+(ph?'<img src="'+esc(photoSrc(ph))+'" alt="">':'<div class="noimg">'+esc(G.types[x.t].label)+'</div>')+'<span>'+esc(x.p.name)+'</span></div>'}).join('')+'</div>';
+  else h+='<div class="ugrid">'+list.map(function(x){var ph=S.posePhotos[x.p.key];return '<div class="tile" data-act="openpose" data-g="'+esc(x.p.key)+'">'+(ph?'<img src="'+esc(photoSrc(ph))+'" alt="">':'<div class="noimg">'+esc(G.types[x.t].label)+'</div>')+'<span>'+esc(x.p.name)+(ph&&ph.cap?'<small>'+esc(ph.cap)+'</small>':'')+'</span></div>'}).join('')+'</div>';
   return h+'</div>';
 }
 function findPose(key){var r=null;G.order.forEach(function(t){gPoses(t).forEach(function(c){c.items.forEach(function(p){if(p.key===key)r={p:p,t:t}})})});return r}
@@ -899,27 +943,40 @@ function render(){
   app.querySelectorAll('.utabs').forEach(function(u){var o=u.querySelector('.on');if(o)u.scrollLeft=o.offsetLeft-(u.clientWidth-o.offsetWidth)/2});
   if(ui.view==='qview')qFill();
 }
+var HI={new:'<path d="M12 5v14M5 12h14"/>',lead:'<path d="M4 5h16v11H8l-4 3z"/><path d="M8 9h8M8 12h5"/>',cam:'<path d="M3 8.5h3.5L8.5 6h7l2 2.5H21V19H3z"/><circle cx="12" cy="13.5" r="3.3"/>',pin:'<path d="M12 21s-6-5.7-6-10.5a6 6 0 0 1 12 0C18 15.3 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>',venue:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>',car:'<path d="M5 16V11l2-4h10l2 4v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/>',backup:'<path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18z"/><path d="M12 15v-5m-2.2 2.2L12 10l2.2 2.2"/>',cog:'<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',sun:'<circle cx="12" cy="14" r="4"/><path d="M12 5v2M5.6 7.6l1.4 1.4M18.4 7.6L17 9M3 18h18"/>'};
+function ico(k,s){return '<svg viewBox="0 0 24 24" width="'+(s||22)+'" height="'+(s||22)+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+HI[k]+'</svg>'}
 function rHome(){
-  var t=todayStr(),list=S.weddings.filter(function(w){return !ui.filter||w.type===ui.filter}).slice().sort(function(a,b){return (a.date||'9999').localeCompare(b.date||'9999')});
+  var t=todayStr(),all=S.weddings.slice().sort(function(a,b){return (a.date||'9999').localeCompare(b.date||'9999')});
+  var list=all.filter(function(w){return !ui.filter||w.type===ui.filter});
   var up=list.filter(function(w){return !w.date||w.date>=t}),past=list.filter(function(w){return w.date&&w.date<t}).reverse();
-  var h=msg()+'<div class="row between" style="margin:4px 0 12px"><div class="row" style="gap:10px"><img src="logo.svg" alt="" style="width:38px;height:38px"><h1>Bookings</h1></div><button class="primary" data-act="new">+ Add</button></div>';
-  var types=['wedding','family','event'].filter(function(k){return S.weddings.some(function(w){return w.type===k})});
-  if(types.length>1)h+='<div class="tabs" style="position:static"><button class="tab'+(!ui.filter?' on':'')+'" data-act="filter" data-f="">All</button>'+types.map(function(k){return '<button class="tab'+(ui.filter===k?' on':'')+'" data-act="filter" data-f="'+k+'">'+{wedding:'Weddings',family:'Families',event:'Events'}[k]+'</button>'}).join('')+'</div>';
-  var lt=todayStr(),lopen=S.leads.filter(function(l){return l.status==='new'||l.status==='contacted'}),ldue=lopen.filter(function(l){return l.followUp&&l.followUp<=lt});
-  h+='<div class="card"><div class="row between"><div><b>Enquiries</b><div class="small muted">'+(lopen.length?lopen.length+' open'+(ldue.length?' \u00b7 <span class="warn">'+ldue.length+' to follow up</span>':''):'Someone asking in person? Take their details.')+'</div></div><div class="row">'+(S.leads.length?'<button class="sm" data-act="leads">View</button>':'')+'<button class="sm gold" data-act="newlead" style=\"white-space:nowrap\">+ Enquiry</button></div></div></div>';
-  h+='<div class="card light"><b>Shoot guide</b><div class="small muted">Camera settings and places to shoot for every kind of session.</div><div class="guide2"><button data-act="guide" data-g="settings">Camera settings</button><button data-act="guide" data-g="places">Places</button></div></div>';
-  var due=[];S.weddings.forEach(function(w){w.after.forEach(function(x){if(!x.done&&w.date&&w.date<=t){var dd=addDays(w.date,+x.offset||0);if(dd<=addDays(t,3))due.push({w:w,x:x,d:dd})}})});
+  var next=all.filter(function(w){return w.date&&w.date>=t})[0];
+  var hr=new Date().getHours(),greet=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+  var h=msg()+'<div class="hhead"><img src="logo.svg" alt=""><div class="grow"><div class="hbrand">Shoot Day</div><div class="hdate">'+esc(new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}))+'</div></div><button class="hnew" data-act="new" aria-label="New shoot">'+ico('new',22)+'</button></div>';
+  h+='<div class="hgreet">'+greet+'</div>';
+  if(next){
+    var dd=daysUntil(next.date),l=light(next),lc=loc(next);
+    h+='<div class="hero" data-act="open" data-id="'+next.id+'"><div class="row between"><span class="hk">Next shoot</span><span class="hpill">'+(dd===0?'Today':dd===1?'Tomorrow':'In '+dd+' days')+'</span></div><div class="htitle">'+esc(next.couple)+'</div><div class="hsub">'+esc(typeOf(next).label)+' · '+esc(niceDate(next.date,true))+'</div>'+
+      '<div class="hstats"><div><b>'+esc(startOf(next)||'–')+'</b><span>Start</span></div><div><b>'+(l?l.golden:'–')+'</b><span>Golden hour</span></div><div><b>'+(l?l.sunset:'–')+'</b><span>Sunset</span></div></div>'+(lc.name?'<div class="hloc">'+ico('pin',16)+' '+esc(lc.name)+'</div>':'')+'</div>';
+  }else h+='<div class="hero empty-hero"><span class="hk">Next shoot</span><div class="htitle">Nothing booked yet</div><div class="hsub">Add a wedding, family session or event to get a timeline, shot list, poses and the light for the day.</div><button class="hbtn" data-act="new">+ New shoot</button></div>';
+  var s=S.settings,tl=light({date:t,lat:s.baseLat,lon:s.baseLon});
+  if(tl)h+='<div class="today">'+ico('sun',18)+'<span>Today</span><span class="grow"></span><b>'+tl.golden+'</b><small>golden</small><b>'+tl.sunset+'</b><small>sunset</small></div>';
+  var lopen=S.leads.filter(function(l){return l.status==='new'||l.status==='contacted'}),ldue=lopen.filter(function(l){return l.followUp&&l.followUp<=t});
+  var Q=[['new','new','New shoot',''],[S.leads.length?'leads':'newlead','lead','Enquiries',ldue.length?'<i class="badge red">'+ldue.length+'</i>':lopen.length?'<i class="badge">'+lopen.length+'</i>':''],['guide','cam','Camera settings',''],['guideplaces','pin','Places',''],['venues','venue','Venues',''],['mileage','car','Mileage',''],['backup','backup','Backup',''],['settings','cog','Settings','']];
+  h+='<div class="qgrid">'+Q.map(function(q){return '<button class="qa" data-act="'+(q[0]==='guideplaces'?'guide':q[0])+'"'+(q[0]==='guideplaces'?' data-g="places"':q[0]==='guide'?' data-g="settings"':'')+'><span class="qi">'+ico(q[1],22)+q[3]+'</span><span>'+q[2]+'</span></button>'}).join('')+'</div>';
+  if(S.leads.length&&ldue.length)h+='<button class="hline" data-act="leads"><span class="warn">●</span> '+ldue.length+' enquir'+(ldue.length===1?'y':'ies')+' to follow up<span>›</span></button>';
+  var due=[];S.weddings.forEach(function(w){w.after.forEach(function(x){if(!x.done&&w.date&&w.date<=t){var d2=addDays(w.date,+x.offset||0);if(d2<=addDays(t,3))due.push({w:w,x:x,d:d2})}})});
   due.sort(function(a,b){return a.d.localeCompare(b.d)});
-  if(due.length)h+='<div class="card"><div class="row between"><b>After-shoot jobs due</b><span class="pill'+(due.some(function(o){return o.d<t})?' red':'')+'">'+due.length+'</span></div>'+due.slice(0,5).map(function(o){return '<div class="item tap" data-act="openafter" data-id="'+o.w.id+'"><div class="txt grow"><div>'+esc(o.x.text)+'</div><div class="small muted">'+esc(o.w.couple)+'</div></div><span class="pill'+(o.d<t?' red':'')+'">'+(o.d<t?'Overdue':o.d===t?'Today':shortDate(o.d))+'</span></div>'}).join('')+'</div>';
-  if(!list.length)h+='<div class="card empty"><h3>'+(ui.filter?'Nothing here yet':'No bookings yet')+'</h3><p>Add a wedding, family session or event to get a timeline, group list, shot list, kit check, weather and light for the location.</p><button class="gold" data-act="new">Add a booking</button></div>';
-  function card(w){
-    var dd=daysUntil(w.date),badge=dd===0?'<span class="pill">Today</span>':dd!=null&&dd>0?'<span class="pill">'+(dd===1?'Tomorrow':'In '+dd+' days')+'</span>':'';
+  if(due.length)h+='<div class="hsec"><h2>After-shoot jobs</h2><span class="pill'+(due.some(function(o){return o.d<t})?' red':'')+'">'+due.length+'</span></div><div class="card flat">'+due.slice(0,5).map(function(o){return '<div class="item tap" data-act="openafter" data-id="'+o.w.id+'"><div class="txt grow"><div>'+esc(o.x.text)+'</div><div class="small muted">'+esc(o.w.couple)+'</div></div><span class="pill'+(o.d<t?' red':'')+'">'+(o.d<t?'Overdue':o.d===t?'Today':shortDate(o.d))+'</span></div>'}).join('')+'</div>';
+  h+='<div class="hsec"><h2>Upcoming</h2><span class="small muted">'+up.length+'</span></div>';
+  var types=['wedding','family','event'].filter(function(k){return S.weddings.some(function(w){return w.type===k})});
+  if(types.length>1)h+='<div class="tabs" style="position:static">'+'<button class="tab'+(!ui.filter?' on':'')+'" data-act="filter" data-f="">All</button>'+types.map(function(k){return '<button class="tab'+(ui.filter===k?' on':'')+'" data-act="filter" data-f="'+k+'">'+{wedding:'Weddings',family:'Families',event:'Events'}[k]+'</button>'}).join('')+'</div>';
+  function row(w){
+    var d=w.date?new Date(w.date+'T12:00:00'):null,dd=daysUntil(w.date);
     var tot=w.timeline.length+w.groups.length+w.shots.length,dn=w.timeline.filter(done).length+w.groups.filter(done).length+w.shots.filter(done).length;
-    return '<div class="card tap" data-act="open" data-id="'+w.id+'"><div class="row between"><h3>'+esc(w.couple)+'</h3>'+badge+'</div><div class="muted small">'+(w.type!=='wedding'?esc(typeOf(w).label)+' \u00b7 ':'')+esc(niceDate(w.date))+(loc(w).name?' · '+esc(loc(w).name):'')+'</div>'+(dn?'<div class="prog"><i style="width:'+Math.round(dn/tot*100)+'%"></i></div>':'')+'</div>';
+    return '<div class="brow" data-act="open" data-id="'+w.id+'"><div class="bdate">'+(d?'<b>'+d.getDate()+'</b><span>'+d.toLocaleDateString('en-GB',{month:'short'})+'</span>':'<b>?</b>')+'</div><div class="grow"><div class="btitle">'+esc(w.couple)+'</div><div class="small muted">'+esc(typeOf(w).label)+(loc(w).name?' · '+esc(loc(w).name):'')+'</div>'+(dn?'<div class="prog"><i style="width:'+Math.round(dn/tot*100)+'%"></i></div>':'')+'</div>'+(dd===0?'<span class="pill">Today</span>':dd===1?'<span class="pill">Tomorrow</span>':'')+'<span class="chev">›</span></div>';
   }
-  if(up.length)h+=up.map(card).join('');
-  if(past.length)h+='<h3 style="margin:18px 0 10px" class="muted">Past</h3>'+past.map(card).join('');
-  h+='<hr><div class="menu"><button data-act="venues">Venues</button><button data-act="mileage">Mileage</button><button data-act="settings">Settings</button><button data-act="backup">Backup</button></div>';
+  h+=up.length?'<div class="card flat list">'+up.map(row).join('')+'</div>':'<div class="card flat empty small">No upcoming shoots'+(ui.filter?' of this type':'')+'.</div>';
+  if(past.length){h+='<button class="hline" data-act="pasttoggle">Past shoots ('+past.length+')<span>'+(ui.showPast?'⌄':'›')+'</span></button>';if(ui.showPast)h+='<div class="card flat list">'+past.map(row).join('')+'</div>'}
   return h;
 }
 function venueOptions(sel){
@@ -1429,6 +1486,7 @@ app.addEventListener('click',function(ev){
   if(a==='contacted'){var cl=L(ui.leadId);if(cl&&cl.status==='new'){cl.status='contacted';touch();setTimeout(render,300)}return}
   if(a==='dell'){if(ui.arm!=='dell'){ui.arm='dell';return render()}S.leads=S.leads.filter(function(x){return x.id!==ui.leadId});ui.arm=null;touch();ui.view='leads';return render()}
   if(a==='lead2booking'){var bl=L(ui.leadId);if(!bl)return;ui.newType=bl.type==='pet'||bl.type==='family'?'family':bl.type==='event'?'event':'wedding';ui.prefill={name:bl.name,client:bl.name,phone:bl.phone,email:bl.email,where:bl.where,date:bl.date,leadId:bl.id,pet:bl.type==='pet'};ui.view='new';ui.msg='';window.scrollTo(0,0);return render()}
+  if(a==='pasttoggle'){ui.showPast=!ui.showPast;return render()}
   if(a==='filter'){ui.filter=b.dataset.f||null;return render()}
   if(a==='nav'){var nv2=b.dataset.g;ui.gEdit=null;ui.msg='';ui.edit=false;ui.live=false;stopLive();if(nv2==='poses'&&ui.view==='poses')ui.pType=null;if(nv2==='prompts'&&ui.view==='prompts')ui.prType=null;ui.view=nv2;window.scrollTo(0,0);return render()}
   if(a==='ptype'){ui.pType=b.dataset.g;ui.pCat=0;window.scrollTo(0,0);return render()}
@@ -1451,7 +1509,7 @@ app.addEventListener('click',function(ev){
   if(a==='gadd'){if(!w)return;var tx='Pose: '+b.dataset.g;if(!w.shots.some(function(x){return x.text===tx}))w.shots.push({id:uid(),text:tx,done:false});touch();return render()}
   if(a==='gphoto'){pickPhoto({kind:'pose',key:b.dataset.g});return}
   if(a==='gphrm'){var pk2=b.dataset.g;if(S.posePhotos[pk2]){dropPhoto(S.posePhotos[pk2]);delete S.posePhotos[pk2];persist()}return render()}
-  if(a==='gview'){var vp=S.posePhotos[b.dataset.g];if(vp){ui.viewPh={src:photoSrc(vp),cap:''};render()}return}
+  if(a==='gview'){var vp=S.posePhotos[b.dataset.g];if(vp){ui.viewPh={src:photoSrc(vp),cap:vp.cap?'Photo: '+vp.cap:''};render()}return}
   if(a==='gnew'){var nt2=ui.view==='poses'?ui.pType:ui.view==='uploads'?(ui.uType&&ui.uType!=='all'?ui.uType:'wedding'):ui.gType;var cc=ui.view==='poses'&&ui.pCat!=='fav'?(gPoses(nt2)[ui.pCat||0]||{}):{};var np2={id:uid(),type:nt2||'wedding',cat:b.dataset.g||(cc.mine?'':cc.name)||'',name:'',how:'',say:'',lens:''};S.myPoses.push(np2);persist();ui.gEdit=np2.id;if(ui.view!=='wed'){ui.poseKey='my:'+np2.id;ui.poseBack=ui.view==='pose'?ui.poseBack:ui.view;ui.view='pose';window.scrollTo(0,0)}return render()}
   if(a==='gedit'){ui.gEdit=b.dataset.g;if(ui.view==='poses'||ui.view==='uploads'){ui.poseKey='my:'+b.dataset.g;ui.poseBack=ui.view;ui.view='pose';window.scrollTo(0,0)}return render()}
   if(a==='gdone'){ui.gEdit=null;if(ui.view==='pose'&&ui.poseBack==='poses'){var dp=findPose(ui.poseKey);if(dp){ui.pType=dp.t;ui.view='poses'}}return render()}
@@ -1619,6 +1677,7 @@ app.addEventListener('change',function(ev){
   if(el.dataset.pick&&ui.imp){ui.imp[el.dataset.pick][+el.dataset.ix].off=!el.checked;return}
   if(el.dataset.unpick!=null&&ui.imp){ui.imp.unOff=ui.imp.unOff||{};ui.imp.unOff[+el.dataset.unpick]=!el.checked;return}
   if(el.dataset.gp){S.myPoses.forEach(function(x){if(x.id===el.dataset.id){x[el.dataset.gp]=el.value;if(el.dataset.gp==='type')x.cat=''}});persist();if(el.tagName==='SELECT')render();return}
+  if(el.dataset.pcap){var pc=S.posePhotos[el.dataset.pcap];if(pc){pc.cap=el.value;persist()}return}
   if(el.dataset.cap){var cl=photoList(el.dataset.o);if(cl)cl.forEach(function(x){if(x.id===el.dataset.cap)x.cap=el.value});persist();return}
   if(el.dataset.lf){var lf=L(ui.leadId);if(!lf)return;var k2=el.dataset.lf;
     if(k2==='consent'){lf.consent=el.checked;lf.consentAt=el.checked?Date.now():null}else lf[k2]=el.value;
